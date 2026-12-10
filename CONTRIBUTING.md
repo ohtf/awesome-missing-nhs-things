@@ -2,7 +2,7 @@
 
 Suggestions, corrections and news that something now exists are all welcome as issues or pull requests.
 
-The full guide is [docs/contributing.md](docs/contributing.md), also published on the [site](https://ohtf.github.io/awesome-missing-nhs-things/contributing/). It covers what belongs on the list, how to format an entry, when to write a brief, and how to preview and check your changes.
+The full guide is [docs/contributing.md](docs/contributing.md), also published on the [site](https://missing.openhealthtechnology.org/contributing/). It covers what belongs on the list, how to format an entry, when to write a brief, and how to preview and check your changes.
 
 In short:
 

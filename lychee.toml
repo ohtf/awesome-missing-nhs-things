@@ -15,5 +15,6 @@ exclude = [
   # Social sites that block or require login for automated clients.
   '^https?://(www\.)?(twitter|x|linkedin)\.com/',
   # This list's own published site; `s/build --strict` checks its pages.
+  '^https://missing\.openhealthtechnology\.org',
   '^https://ohtf\.github\.io/awesome-missing-nhs-things',
 ]

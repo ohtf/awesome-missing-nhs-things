@@ -4,7 +4,7 @@ A curated list of the software, APIs, open data, components and infrastructure t
 
 [![Licence: CC BY-SA 4.0](https://img.shields.io/badge/Licence-CC%20BY--SA%204.0-blue.svg)](LICENSE)
 
-Read it on the site: <https://ohtf.github.io/awesome-missing-nhs-things/>
+Read it on the site: <https://missing.openhealthtechnology.org/>
 
 This is an un-awesome list. [awesome-healthcare](https://github.com/kakoni/awesome-healthcare) collects the good things that exist; this list records what is conspicuously absent, or exists only under a licence, paywall or closed platform that stops anyone else building on it. It is meant for developers looking for something worth building, clinicians who keep running into the same gaps, and anyone deciding what to fund. It is not policy of the [Open Health Technology Foundation](https://openhealthtechnology.org) (OHTF), although several OHTF projects started as entries here.
 
