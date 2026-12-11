@@ -13,6 +13,7 @@ copyright: >-
   Styled after the <a href="https://openhealthtechnology.org">Open Health Technology Foundation</a> website.
 
 theme:
+  custom_dir: overrides
   variant: modern
   language: en
   logo: assets/ohtf-mark-green.svg

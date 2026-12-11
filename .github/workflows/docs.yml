@@ -21,6 +21,7 @@ on:
     # Only rebuild when something the site depends on has changed.
     paths:
       - "docs/**"
+      - "overrides/**"
       - "mkdocs.yml"
       - "requirements.txt"
       - ".github/workflows/docs.yml"

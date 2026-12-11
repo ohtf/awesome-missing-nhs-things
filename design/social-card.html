@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Marcus Baw and contributors
+  SPDX-License-Identifier: CC-BY-SA-4.0
+
+  Source for docs/assets/social-card.png, the 1200x630 preview shown when the
+  site or repository is shared. Render with s/brand-images. A sibling of the
+  OHTF website's design/social-card.html: same Surgical Green grid, colours
+  and type, with awesome-list sunglasses (one lens missing) in place of the
+  forceps. Surgical Green and its tints only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("../docs/assets/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    src: url("../docs/assets/fonts/atkinson-hyperlegible-mono/atkinson-hyperlegible-mono.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box;
+    display: flex; align-items: center; gap: 56px; padding: 0 80px;
+    font-family: "Atkinson Hyperlegible Next", sans-serif; color: #ffffff;
+    background-color: #0D4A3B;
+    background-image:
+      linear-gradient(rgba(207, 219, 216, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(207, 219, 216, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .shades { width: 360px; height: auto; flex: none; }
+  .eyebrow { font-size: 22px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9EB7B1; margin: 0 0 20px; }
+  h1 { font-size: 68px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 22px; }
+  .lead { font-size: 27px; line-height: 1.3; color: #E7EDEB; margin: 0 0 28px; max-width: 600px; }
+  .pills { display: flex; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .pills li {
+    font-family: "Atkinson Hyperlegible Mono", monospace; font-size: 18px; font-weight: 600;
+    padding: 3px 12px; border: 2px solid #6E9289; border-radius: 999px; color: #E7EDEB;
+  }
+  .pills .missing { border-style: dashed; border-color: #9EB7B1; }
+  .pills .restricted { background: rgba(207, 219, 216, 0.10); }
+  .pills .partial { background: rgba(207, 219, 216, 0.24); }
+  .pills .building { background: #9EB7B1; border-color: #9EB7B1; color: #0D4A3B; }
+  .pills .solved { background: #E7EDEB; border-color: #E7EDEB; color: #0D4A3B; }
+  .url { font-size: 26px; font-weight: 500; color: #CFDBD8; margin: 0; }
+</style>
+</head>
+<body>
+<svg class="shades" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" aria-hidden="true">
+  <!-- Present lens, with a highlight -->
+  <path d="M24 40 H186 Q193 40 192 48 L186 102 Q179 160 120 162 H96 Q36 160 28 102 L19 48 Q18 40 24 40 Z" fill="#E7EDEB"/>
+  <path d="M62 56 H96 L68 140 Q52 134 44 120 Z" fill="#CFDBD8" opacity="0.8"/>
+  <!-- Missing lens -->
+  <path d="M376 40 H214 Q207 40 208 48 L214 102 Q221 160 280 162 H304 Q364 160 372 102 L381 48 Q382 40 376 40 Z" fill="none" stroke="#9EB7B1" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <!-- Brow bar, bridge and temples -->
+  <path d="M8 34 L18 42 H184 Q200 28 216 42 H382 L392 34" stroke="#E7EDEB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+<div>
+  <p class="eyebrow">An un-awesome list</p>
+  <h1>Awesome Missing NHS&nbsp;Things</h1>
+  <p class="lead">What NHS and UK health and care work needs, but doesn't have</p>
+  <ul class="pills">
+    <li class="missing">missing</li>
+    <li class="restricted">restricted</li>
+    <li class="partial">partial</li>
+    <li class="building">building</li>
+    <li class="solved">solved</li>
+  </ul>
+  <p class="url">missing.openhealthtechnology.org</p>
+</div>
+</body>
+</html>

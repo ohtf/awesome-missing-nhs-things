@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Regenerate docs/assets/social-card.png, the 1200x630 social preview, from
+# design/social-card.html. The same file is uploaded by hand as the GitHub
+# repository's social preview. Adapted from the OHTF website's s/brand-images.
+#
+# Needs chromium and ImageMagick. The card uses this site's own copies of the
+# Atkinson Hyperlegible fonts, so no network access is needed. Check the
+# result before committing.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars --allow-file-access-from-files \
+  --window-size=1200,630 --virtual-time-budget=10000 \
+  --screenshot="$tmp/card.png" "file://$PWD/design/social-card.html" >/dev/null 2>&1
+magick "$tmp/card.png" -crop 1200x630+0+0 +repage -strip PNG24:docs/assets/social-card.png
+
+ls -l docs/assets/social-card.png

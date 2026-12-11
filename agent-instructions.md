@@ -34,6 +34,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 - `s/docs` - serve the site with live reload on the first free port in 8000-8030 and open the browser (`--no-open` to skip it). One-off setup: `python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt`.
 - `s/build` - build the site into `site/`, as CI does. Pass `--strict` to fail on warnings.
 - `s/check-docs-nav` - fail on pages missing from the nav, or nav entries with no page.
+- `s/brand-images` - render the 1200x630 social preview `docs/assets/social-card.png` from `design/social-card.html` with headless Chromium. The same PNG is uploaded by hand as the GitHub repository's social preview, so re-upload it after changing the card.
 - `s/up` - preview the Markdown roughly as GitHub renders it, on a free local port, with the browser opened and live reload (`--no-open` to skip the browser, `PORT=` to fix the port).
 - `s/lint` - Markdown lint with markdownlint-cli2 (needs Node.js).
 - `s/check-links` - external and internal link check with lychee (needs `lychee` on `PATH`).
