@@ -52,7 +52,7 @@ Statuses were last checked in November 2026. The [Health Bill introduced in 2026
 - [Organisations, locations and maps](list/organisations-locations-and-maps.md): organisation codes, care home data and health map layers.
 - [Operational and performance data](list/operational-and-performance-data.md): live A&E status, waiting times, referral criteria and costing.
 - [Data, testing and AI evaluation](list/data-testing-and-ai-evaluation.md): synthetic patients, conformance tests, de-identification and test sets for AI.
-- [Clinical safety and governance](list/clinical-safety-and-governance.md): hazard logs, device registration data and incident reporting.
+- [Clinical safety and governance](list/clinical-safety-and-governance.md): hazard logs, device nomenclature and registration data, and incident reporting.
 - [Interoperability](list/interoperability.md): SMART on FHIR launch, virtual wards and research eligibility.
 - [Public health rules as code](list/public-health-rules-as-code.md): immunisation and screening schedules, and QOF rules.
 - [Preservation of NHS technical documentation](list/preservation-of-nhs-technical-documentation.md): rescuing specifications before they disappear.

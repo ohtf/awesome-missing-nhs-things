@@ -94,5 +94,6 @@ nav:
   - Briefs:
       - briefs/index.md
       - Open clinical instruments: briefs/open-clinical-instruments.md
+      - Open medical device nomenclature: briefs/open-medical-device-nomenclature.md
       - Medicine shortages at the point of prescribing: briefs/medicine-shortages-at-the-point-of-prescribing.md
   - Contributing: contributing.md
