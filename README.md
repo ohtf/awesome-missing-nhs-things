@@ -37,13 +37,13 @@ Each section is a page in [`docs/list/`](docs/list/), readable here on GitHub or
 - [Health records](docs/list/health-records.md): portable and patient-held records, and patient photos.
 - [Reusable interface components](docs/list/reusable-interface-components.md): a clinical interface framework, code pickers, early warning scores and diagrams.
 - [Terminology and codelists](docs/list/terminology-and-codelists.md): curated, versioned codelists with an API.
-- [National platform services](docs/list/national-platform-services.md): national APIs, client libraries, consent, transport booking and staff records.
+- [National platform services](docs/list/national-platform-services.md): national APIs, client libraries, an open desktop operating system, consent, transport booking and staff records.
 - [Staff identity, registers and credentials](docs/list/staff-identity-registers-and-credentials.md): staff identity, register APIs, portfolios and portable credentials.
 - [Communications](docs/list/communications.md): reaching all staff in a crisis, NHS email, instant messaging and replacing bleeps.
 - [Rostering and on-call](docs/list/rostering-and-on-call.md): an API that says who is on call.
 - [Organisations, locations and maps](docs/list/organisations-locations-and-maps.md): organisation codes, care home data and health map layers.
 - [Operational and performance data](docs/list/operational-and-performance-data.md): live A&E status, waiting times, referral criteria and costing.
-- [Data, testing and AI evaluation](docs/list/data-testing-and-ai-evaluation.md): synthetic patients, conformance tests, de-identification and test sets for AI.
+- [Data, testing and AI evaluation](docs/list/data-testing-and-ai-evaluation.md): synthetic patients, conformance tests, de-identification, open ambient scribes and test sets for AI.
 - [Clinical safety and governance](docs/list/clinical-safety-and-governance.md): hazard logs, device nomenclature and registration data, and incident reporting.
 - [Interoperability](docs/list/interoperability.md): SMART on FHIR launch, virtual wards and research eligibility.
 - [Public health rules as code](docs/list/public-health-rules-as-code.md): immunisation and screening schedules, and QOF rules.
