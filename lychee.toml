@@ -14,9 +14,11 @@ accept = ["200..=299", "403", "429"]
 exclude = [
   # Social sites that block or require login for automated clients.
   '^https?://(www\.)?(twitter|x|linkedin)\.com/',
-  # The FDA site answers GitHub-hosted runners with 404 for pages that load
-  # elsewhere, so CI cannot check it. Check fda.gov links by hand.
+  # Sites that load normally but block GitHub-hosted runners, so CI cannot
+  # check them: the FDA answers 404 and the NMC never responds. Check these
+  # links by hand.
   '^https://www\.fda\.gov/',
+  '^https://www\.nmc\.org\.uk/',
   # This list's own published site; `s/build --strict` checks its pages.
   '^https://missing\.openhealthtechnology\.org',
   '^https://ohtf\.github\.io/awesome-missing-nhs-things',
