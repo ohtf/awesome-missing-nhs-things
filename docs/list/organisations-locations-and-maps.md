@@ -1,3 +1,7 @@
+---
+summary: organisation codes, care home data and health map layers.
+---
+
 # Organisations, locations and maps
 
 - `solved` Organisation codes API: the [Organisation Data Service APIs](https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/choosing-an-organisation-data-service-api) (ORD and the Organisation Data Terminology FHIR API) cover NHS organisations, GP practices and pharmacies, and now include some geographic boundary and practitioner data. Before the national APIs, Matt Stibbs and Tony Yates built openODS, and [wardle/clods](https://github.com/wardle/clods) provides open tooling over organisational and geographic data.

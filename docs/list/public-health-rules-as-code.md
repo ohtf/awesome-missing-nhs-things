@@ -1,3 +1,7 @@
+---
+summary: immunisation and screening schedules, and QOF rules.
+---
+
 # Public health rules as code
 
 - `building` Computable immunisation schedule: the UK childhood schedule (Green Book chapter 11) is published as PDFs, and every system re-implements it by hand. Open project: [Green Book](https://github.com/pacharanero/greenbook), a computable, versioned schedule and evaluation engine with a shared conformance suite, and an OHTF candidate project.

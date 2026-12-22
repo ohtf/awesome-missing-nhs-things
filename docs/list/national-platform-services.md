@@ -1,3 +1,7 @@
+---
+summary: national APIs, client libraries, an open desktop operating system, consent, transport booking and staff records.
+---
+
 # National platform services
 
 - `partial` Simple, well-documented national APIs: the NHS [API and integration catalogue](https://digital.nhs.uk/developer/api-catalogue) now includes FHIR APIs for e-Referrals, Electronic Prescriptions, demographics (PDS) and GP Connect, and an API for MESH. Developers still need an HSCN connection for most test environments, and onboarding and assurance are heavy going for small teams.

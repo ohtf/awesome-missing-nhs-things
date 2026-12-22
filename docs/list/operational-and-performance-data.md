@@ -1,3 +1,7 @@
+---
+summary: live A&E status, waiting times, referral criteria and costing.
+---
+
 # Operational and performance data
 
 - `missing` Live A&E waits and escalation status as open data: [A&E statistics](https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/) are published monthly, after the fact. OPEL escalation levels are defined in a [national framework](https://www.england.nhs.uk/publication/integrated-opel-framework/) but not published as a feed. Live waits are available only in some regions, through services such as [NHSquicker](https://nhsquicker.co.uk/).

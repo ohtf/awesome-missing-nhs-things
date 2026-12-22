@@ -1,0 +1,17 @@
+{#-
+  SPDX-FileCopyrightText: 2026 Marcus Baw and contributors
+  SPDX-License-Identifier: CC-BY-SA-4.0
+
+  The page shown for an address with no page, with ways back into the list.
+-#}
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>Page not found</h1>
+  <p>There is no page at this address. It may have been renamed, or the link may have a typing mistake in it.</p>
+  <ul>
+    <li><a href="{{ config.site_url }}">Go to the home page</a>, which lists every section of the list.</li>
+    <li>Search for what you were looking for, using the search box at the top of the page.</li>
+    <li>If you were looking for something that should exist but doesn't, it may belong on the list: <a href="{{ config.repo_url }}/issues/new?template=suggest-a-missing-thing.yml">suggest a missing thing</a>.</li>
+  </ul>
+{% endblock %}

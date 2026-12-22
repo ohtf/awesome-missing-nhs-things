@@ -85,13 +85,22 @@
   padding: 0.05em 0.5em;
   border: 1px solid var(--ohtf-surgical-green-60);
   border-radius: 1em;
-  font-size: 0.75em;
+  font-size: 0.8em;
   font-weight: 600;
   line-height: 1.6;
   text-align: center;
   vertical-align: 0.1em;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
   background-color: transparent;
   color: var(--ohtf-surgical-green);
+}
+
+/* Tables already set smaller text, so the legend's markers need less
+   reduction to stay legible. */
+.md-typeset td > code.amnt-status {
+  font-size: 0.95em;
 }
 
 .md-typeset code.amnt-status--missing {
@@ -146,6 +155,81 @@
 /* Give each entry a little more room than an ordinary bullet list. */
 .md-typeset .amnt-entries > li {
   margin-bottom: 0.9em;
+  scroll-margin-top: 4.5rem;
+}
+
+/* The entry name (the text before the colon), added by status-markers.js.
+   It links to its own entry, so it looks like a name until hovered or
+   focused. */
+.md-typeset .amnt-entry-name {
+  font-weight: 700;
+}
+
+.md-typeset a.amnt-entry-name {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset a.amnt-entry-name:hover,
+.md-typeset a.amnt-entry-name:focus-visible {
+  color: var(--md-typeset-a-color);
+  text-decoration: underline;
+}
+
+/* The entry someone has linked to. */
+.md-typeset .amnt-entries > li:target {
+  border-radius: 0.1rem;
+  outline: 0.4em solid var(--ohtf-surgical-green-10);
+  background-color: var(--ohtf-surgical-green-10);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .amnt-entries > li:target {
+  outline-color: rgba(158, 183, 177, 0.12);
+  background-color: rgba(158, 183, 177, 0.12);
+}
+
+/* The count of entries by status under a list page's title, and beside each
+   section on the home page. */
+.md-typeset .amnt-summary code.amnt-status,
+.md-typeset .amnt-counts code.amnt-status {
+  min-width: 0;
+  margin-right: 0.2em;
+}
+
+.md-typeset .amnt-summary a {
+  white-space: nowrap;
+}
+
+.md-typeset .amnt-counts {
+  display: block;
+  margin-top: 0.3em;
+}
+
+.md-typeset li:has(> .amnt-counts) {
+  margin-bottom: 0.9em;
+}
+
+/* "Suggest a missing thing", after each list page and brief. */
+.md-typeset .amnt-suggest {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* Reading: body text at 16px rather than the theme's 15px, and a line length
+   of under 80 characters on wide screens (Atkinson Hyperlegible Next averages
+   about 0.43em a character). */
+.md-typeset {
+  font-size: 0.8rem;
+}
+
+.md-content__inner {
+  max-width: 34em;
+}
+
+.md-typeset p,
+.md-typeset li {
+  text-wrap: pretty;
 }
 
 /* The Awesome badge beside the home page title (a deliberate exception to

@@ -16,14 +16,14 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 
 ## Core Invariants
 
-- Every entry carries exactly one status marker from the legend (`missing`, `restricted`, `partial`, `building`, `solved`) as inline code at the very start of the list item; the site's script styles markers only in that position. When something now exists, update its status and link it; do not silently delete it. Remove an entry only when it is fully, openly solved, and then say so in the commit message.
+- Every entry carries exactly one status marker from the legend (`missing`, `restricted`, `partial`, `building`, `solved`) as inline code at the very start of the list item. On the site, `docs/javascripts/status-markers.js` styles every inline status marker as a pill, counts the entries on each list page, and turns the text before an entry's first colon into its bold name and shareable anchor. When something now exists, update its status and link it; do not silently delete it. Remove an entry only when it is fully, openly solved, and then say so in the commit message.
 - Claims about what exists, who runs it and what it costs or how it is licensed must cite a source. Do not invent programmes, APIs or licence terms; where a position is uncertain, say so in the entry.
 - Voice: say plainly what is missing and which structures or incentives keep it missing. Never criticise named suppliers, individual staff or anyone with less power than the system being described, and write nothing a cautious NHS reader would see as a reputational risk.
 - Avoid machine-sounding prose, following Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and the [humanizer skill](https://github.com/blader/humanizer): no "not X but Y" contrasts, one-line closers, forced triads, inflated significance, stock words (crucial, robust, landscape, pivotal, key), or bold labels on every list item. Preserve Marcus Baw's own phrasing where it survives from earlier versions.
 - Write about projects neutrally, in the third person. OHTF Foundation Projects link to `github.com/ohtf`; candidate projects are labelled as candidates and link to their current home. Never present a candidate as owned or maintained by OHTF. Check the website's [projects page](https://openhealthtechnology.org/projects/) when in doubt.
 - Never include real patient data, credentials or confidential planning material (partner negotiations, procurement documents, unpublished OHTF decisions).
-- Entries stay short: a status marker, a plain name and colon, then one to three sentences or a short sub-list. Anything longer becomes a brief under `docs/briefs/<slug>.md`, linked from the entry, linking back to its section, and listed on `docs/briefs/index.md`.
-- Every page under `docs/` is in the `nav` in `mkdocs.yml`. The list of sections appears in three places, which must stay in step: the `nav`, the home page (`docs/index.md`) and the README.
+- Entries stay short: a status marker, a plain name and colon (the name becomes the entry's anchor on the site, so keep it short and avoid renaming it), then one to three sentences or a short sub-list. Anything longer becomes a brief under `docs/briefs/<slug>.md`, linked from the entry, linking back to its section, and listed on `docs/briefs/index.md`.
+- Every page under `docs/` is in the `nav` in `mkdocs.yml`. The `nav` is the source of truth for the list's groups and sections. Each list page carries a one-line `summary:` in its front matter, and `s/list-summary` generates the grouped section list and status counts on the home page (`docs/index.md`) and in the README between `list-summary` markers. Never edit those blocks by hand; run the script after adding a section or changing a status.
 - Nested lists are indented four spaces, which both GitHub and the site render; two spaces render flat on the site.
 - The site's colours come only from the OHTF Surgical Green tint scale in `docs/stylesheets/extra.css`, copied from the openhealthtechnology.org website. Do not add accent colours. The header logo (`docs/assets/ohtf-mark-green.svg`, with `ohtf-mark-white.svg` for the dark scheme) and the favicon (`ohtf-avatar.svg`) are unaltered copies of the authoritative files in the OHTF planning material's `logo-graphics/`; replace them only with fresh copies from there, never redraw or recolour them.
 - British English, hyphens not em dashes, no hard-wrapped Markdown, slug-case filenames.
@@ -34,6 +34,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 - `s/docs` - serve the site with live reload on the first free port in 8000-8030 and open the browser (`--no-open` to skip it). One-off setup: `python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt`.
 - `s/build` - build the site into `site/`, as CI does. Pass `--strict` to fail on warnings.
 - `s/check-docs-nav` - fail on pages missing from the nav, or nav entries with no page.
+- `s/list-summary` - regenerate the section list and status counts on the home page and in the README from the nav and the list pages; `--check` fails if they are out of date, or if a list page lacks a summary or an entry lacks a status marker.
 - `s/brand-images` - render the 1200x630 social preview `docs/assets/social-card.png` from `design/social-card.html` with headless Chromium. The same PNG is uploaded by hand as the GitHub repository's social preview, so re-upload it after changing the card.
 - `s/up` - preview the Markdown roughly as GitHub renders it, on a free local port, with the browser opened and live reload (`--no-open` to skip the browser, `PORT=` to fix the port).
 - `s/lint` - Markdown lint with markdownlint-cli2 (needs Node.js).
@@ -44,6 +45,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 ```sh
 s/lint
 s/check-docs-nav
+s/list-summary --check
 s/build --strict
 ```
 

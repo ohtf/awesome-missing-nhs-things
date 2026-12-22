@@ -1,3 +1,7 @@
+---
+summary: open, coded versions of scored questionnaires and rating scales, starting with ADHD.
+---
+
 # Clinical instruments and assessment tools
 
 Clinicians use scored questionnaires, screening tools and rating scales every day. Most are free to use on paper, but very few can be published as reusable open code. [Brief](../briefs/open-clinical-instruments.md)

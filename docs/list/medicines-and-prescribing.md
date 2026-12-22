@@ -1,3 +1,7 @@
+---
+summary: shortage alerts, interaction data, dosing, formularies and prescribing components.
+---
+
 # Medicines and prescribing
 
 - `partial` Medicine shortage alerts at the point of prescribing: prescribing systems do not natively warn that a drug is subject to a current Medicine Supply Notification or Serious Shortage Protocol, or that the suggested alternative is short too. The data exists, but behind a login and as HTML pages and PDFs, with no API and no public shortage list. [Brief](../briefs/medicine-shortages-at-the-point-of-prescribing.md)

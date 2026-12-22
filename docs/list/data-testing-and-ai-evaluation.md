@@ -1,3 +1,7 @@
+---
+summary: synthetic patients, conformance tests, de-identification, open ambient scribes and test sets for AI.
+---
+
 # Data, testing and AI evaluation
 
 - `partial` National UK synthetic patient population: NHS England's [UK Synthea adaptation](https://github.com/nhsengland/swpc_synthea) covers primary care in the South West, [Simulacrum](https://healthdatainsight.org.uk/project/the-simulacrum/) covers cancer, and there is [PDS test data](https://digital.nhs.uk/developer/api-catalogue/personal-demographics-service-fhir/pds-fhir-api-test-data). There is no maintained synthetic population covering all care settings, including hospitals, in UK Core FHIR with SNOMED CT and dm+d codes.

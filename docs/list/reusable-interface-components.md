@@ -1,3 +1,7 @@
+---
+summary: a clinical interface framework, code pickers, early warning scores and diagrams.
+---
+
 # Reusable interface components
 
 - `building` Clinical interface framework: a CSS and component framework that gives new or existing clinical applications an interface already tested for clinical safety, usability and accessibility: a "Twitter Bootstrap of Medicine". The [NHS design system](https://github.com/nhsuk/nhsuk-frontend) shows how this works for public-facing websites, and NHS England has [decided to extend it with staff-facing components](https://digital.nhs.uk/blog/design-matters/2026/one-design-system-is-better-than-2) rather than build a separate clinical design system. The older NHS Common User Interface was withdrawn in 2019, and has since been [rescued into Markdown](https://github.com/pacharanero/nhs-cui). Open project: [Common User Interface](https://github.com/giussepe198/common-user-interface), started by Gabe Rijpma in October 2026, turns the CUI guidance into about 180 React and TypeScript controls under the Apache 2.0 licence, extended for Australia and New Zealand, with each control citing the guideline it implements. It describes itself as a design and engineering reference, not a certified medical device.

@@ -1,3 +1,7 @@
+---
+summary: reference ranges, imaging referral guidance and genomic test eligibility as data.
+---
+
 # Pathology, imaging and diagnostics
 
 - `partial` Open, machine-readable reference intervals: [Pathology Harmony](https://labmed.org.uk/resource/pathology-harmony---biochemistry.html) agreed common adult ranges, but they are published as documents rather than as a versioned dataset by analyte, age, sex and method. Test codes now exist under the [DAPB4101 pathology standard](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard), but nobody publishes the ranges centrally.

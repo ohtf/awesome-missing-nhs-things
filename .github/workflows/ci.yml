@@ -32,6 +32,7 @@ jobs:
         with:
           python-version: "3.x"
       - run: s/check-docs-nav
+      - run: s/list-summary --check
       - run: pip install -r requirements.txt
       - run: zensical build --clean --strict
 

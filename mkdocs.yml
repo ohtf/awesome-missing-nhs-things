@@ -72,26 +72,31 @@ plugins:
 nav:
   - Home: index.md
   - The list:
-      - Clinical instruments and assessment tools: list/clinical-instruments-and-assessment-tools.md
-      - Clinical calculation and decision support: list/clinical-calculation-and-decision-support.md
-      - Medicines and prescribing: list/medicines-and-prescribing.md
-      - Pathology, imaging and diagnostics: list/pathology-imaging-and-diagnostics.md
-      - Guidance and patient information: list/guidance-and-patient-information.md
-      - Care planning and end of life: list/care-planning-and-end-of-life.md
-      - Health records: list/health-records.md
-      - Reusable interface components: list/reusable-interface-components.md
-      - Terminology and codelists: list/terminology-and-codelists.md
-      - National platform services: list/national-platform-services.md
-      - Staff identity, registers and credentials: list/staff-identity-registers-and-credentials.md
-      - Communications: list/communications.md
-      - Rostering and on-call: list/rostering-and-on-call.md
-      - Organisations, locations and maps: list/organisations-locations-and-maps.md
-      - Operational and performance data: list/operational-and-performance-data.md
-      - Data, testing and AI evaluation: list/data-testing-and-ai-evaluation.md
-      - Clinical safety and governance: list/clinical-safety-and-governance.md
-      - Interoperability: list/interoperability.md
-      - Public health rules as code: list/public-health-rules-as-code.md
-      - Preservation of NHS technical documentation: list/preservation-of-nhs-technical-documentation.md
+      - Clinical care:
+          - Clinical instruments and assessment tools: list/clinical-instruments-and-assessment-tools.md
+          - Clinical calculation and decision support: list/clinical-calculation-and-decision-support.md
+          - Medicines and prescribing: list/medicines-and-prescribing.md
+          - Pathology, imaging and diagnostics: list/pathology-imaging-and-diagnostics.md
+          - Guidance and patient information: list/guidance-and-patient-information.md
+          - Care planning and end of life: list/care-planning-and-end-of-life.md
+          - Public health rules as code: list/public-health-rules-as-code.md
+      - Records and data:
+          - Health records: list/health-records.md
+          - Terminology and codelists: list/terminology-and-codelists.md
+          - Interoperability: list/interoperability.md
+          - Data, testing and AI evaluation: list/data-testing-and-ai-evaluation.md
+          - Operational and performance data: list/operational-and-performance-data.md
+      - Platforms and building blocks:
+          - National platform services: list/national-platform-services.md
+          - Reusable interface components: list/reusable-interface-components.md
+          - Organisations, locations and maps: list/organisations-locations-and-maps.md
+      - Staff and communications:
+          - Staff identity, registers and credentials: list/staff-identity-registers-and-credentials.md
+          - Communications: list/communications.md
+          - Rostering and on-call: list/rostering-and-on-call.md
+      - Safety, governance and preservation:
+          - Clinical safety and governance: list/clinical-safety-and-governance.md
+          - Preservation of NHS technical documentation: list/preservation-of-nhs-technical-documentation.md
   - Briefs:
       - briefs/index.md
       - Open clinical instruments: briefs/open-clinical-instruments.md

@@ -1,3 +1,7 @@
+---
+summary: hazard logs, device nomenclature and registration data, and incident reporting.
+---
+
 # Clinical safety and governance
 
 - `building` Shared hazard library and machine-readable hazard log: a common format for DCB0129 and DCB0160 hazard logs, plus a library of the hazards each kind of product usually carries (e-prescribing, ambient scribes, early warning scores). Open starting points: [`SAFETY.md`](https://github.com/pacharanero/SAFETY.md), a convention for keeping clinical safety documentation in the repository and an OHTF candidate project, and an open [DCB0129 template](https://github.com/turva-uk/dcb0129-template).

@@ -1,3 +1,7 @@
+---
+summary: portable and patient-held records, and patient photos.
+---
+
 # Health records
 
 - `building` Patient-centric, portable health record: no health record centred on the patient has been built at NHS scale. Instead, organisation-centred records (GP, hospital, mental health) are stitched together after the fact by summary and sharing standards. The government plans a [single patient record](https://www.gov.uk/government/news/better-patient-care-as-nhs-set-to-introduce-single-patient-record) through the 2026 Health Bill. Open project: [GitEHR](https://github.com/gitehr/gitehr), a Git-based, decentralised record that many contributors can write to, and an OHTF candidate project.

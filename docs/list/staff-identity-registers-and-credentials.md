@@ -1,3 +1,7 @@
+---
+summary: staff identity, register APIs, portfolios and portable credentials.
+---
+
 # Staff identity, registers and credentials
 
 - `partial` Modern NHS staff identity: [CIS2 Authentication](https://digital.nhs.uk/services/care-identity-service/applications-and-services/cis2-authentication) now supports Windows Hello, authenticator apps and security keys as well as smartcards. What is still missing is a staff identity that:
@@ -7,7 +11,7 @@
     - supports detailed role-based access control and checks for a legitimate _current_ relationship with the patient;
     - lets supervising clinicians authorise permission changes straight away, for ratification later, instead of waiting for an IT office that is closed for most of the NHS's working week;
     - can carry cryptographically signed, verifiable statements of a person's roles and credentials.
-- `partial` Professional register APIs, for real-time, programmatic confirmation of a clinician's registration and status:
+- `partial` Professional register APIs: real-time, programmatic confirmation of a clinician's registration and status. Where each register stands:
     - `solved` The HCPC, which registers physiotherapists, speech and language therapists, paramedics and other allied health professionals, has an [Employer Check API](https://www.hcpc-uk.org/employers/registration/checking-your-employees-registration/).
     - `restricted` The GMC sells a [register download](https://www.gmc-uk.org/registration-and-licensing/our-registers/download-our-registers), including specialist and GP status, and the GPhC sells a data subscription.
     - `restricted` The NMC offers [employer confirmations](https://www.nmc.org.uk/registration/employer-confirmations/) through a web login only.

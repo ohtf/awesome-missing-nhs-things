@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Marcus Baw and contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Regenerate the section list and status tally on the home page
+# (docs/index.md) and in README.md from the list itself:
+#
+#   - the groups and sections come from "The list" in the nav in mkdocs.yml;
+#   - each section's one-line summary comes from `summary:` in the front
+#     matter of its page under docs/list/;
+#   - the counts come from the status marker that starts each top-level entry.
+#
+# It also checks the list: every list page has a summary, and every top-level
+# entry starts with a status marker.
+#
+# Usage: s/list-summary            rewrite docs/index.md and README.md
+#        s/list-summary --check    fail if either is out of date (CI runs this)
+#
+# Standard library only.
+
+import pathlib
+import re
+import subprocess
+import sys
+
+STATUSES = ["missing", "restricted", "partial", "building", "solved"]
+ENTRY = re.compile(r"^- `([a-z]+)` ")
+
+
+def read_nav(root):
+    """[(group, [(title, slug), ...]), ...] from "The list" in mkdocs.yml."""
+    text = (root / "mkdocs.yml").read_text()
+    block = re.search(r"^  - The list:\n((?:      .*\n)+)", text, re.M)
+    if not block:
+        sys.exit("mkdocs.yml: no '  - The list:' section in the nav")
+    groups = []
+    for line in block.group(1).splitlines():
+        if m := re.fullmatch(r"      - (.+):", line):
+            groups.append((m.group(1), []))
+        elif m := re.fullmatch(r"          - (.+): list/([a-z0-9-]+)\.md", line):
+            if not groups:
+                sys.exit(f"mkdocs.yml: section outside a group: {line.strip()}")
+            groups[-1][1].append((m.group(1), m.group(2)))
+        else:
+            sys.exit(f"mkdocs.yml: unexpected line under 'The list': {line.strip()}")
+    return groups
+
+
+def read_page(path, problems):
+    text = path.read_text()
+    summary = None
+    if m := re.match(r"---\n(.*?)\n---\n", text, re.S):
+        if s := re.search(r"^summary: (.+)$", m.group(1), re.M):
+            summary = s.group(1).strip()
+        text = text[m.end():]
+    if not summary:
+        problems.append(f"{path}: no `summary:` in the front matter")
+    counts = dict.fromkeys(STATUSES, 0)
+    for line in text.splitlines():
+        if not line.startswith("- "):
+            continue
+        m = ENTRY.match(line)
+        if not m or m.group(1) not in STATUSES:
+            problems.append(f"{path}: entry does not start with a status marker: {line[:60]}")
+            continue
+        counts[m.group(1)] += 1
+    return summary, counts
+
+
+def pills(counts):
+    shown = [f'<code class="amnt-status amnt-status--{s}">{counts[s]} {s}</code>' for s in STATUSES if counts[s]]
+    return " ".join(shown)
+
+
+def plain_counts(counts):
+    shown = [f"{counts[s]} {s}" for s in STATUSES if counts[s]]
+    return shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " and " + shown[-1]
+
+
+def entries(n):
+    return f"{n} {'entry' if n == 1 else 'entries'}"
+
+
+def render(groups, pages, prefix, site):
+    total = {s: sum(p[1][s] for p in pages.values()) for s in STATUSES}
+    n_entries = sum(total.values())
+    n_sections = sum(len(sections) for _, sections in groups)
+    head = f"The list has {entries(n_entries)} in {n_sections} sections:"
+    tally = f"{head} {pills(total)}" if site else f"{head} {plain_counts(total)}."
+    lines = []
+    for group, sections in groups:
+        lines += [f"### {group}", ""]
+        for title, slug in sections:
+            summary, counts = pages[slug]
+            item = f"- [{title}]({prefix}{slug}.md): {summary}"
+            if site:
+                item += f' <span class="amnt-counts">{pills(counts)}</span>'
+            else:
+                item += f" ({plain_counts(counts)})"
+            lines.append(item)
+        lines.append("")
+    return tally, "\n".join(lines).rstrip("\n")
+
+
+def replace_block(text, name, body, path):
+    start, end = f"<!-- list-summary:{name}:start -->", f"<!-- list-summary:{name}:end -->"
+    pattern = re.compile(re.escape(start) + r"\n.*?\n" + re.escape(end), re.S)
+    if not pattern.search(text):
+        sys.exit(f"{path}: missing the {start} ... {end} markers")
+    return pattern.sub(lambda _: f"{start}\n\n{body}\n\n{end}", text)
+
+
+def main():
+    check = sys.argv[1:] == ["--check"]
+    if sys.argv[1:] not in ([], ["--check"]):
+        sys.exit("usage: s/list-summary [--check]")
+    root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+    groups = read_nav(root)
+    problems = []
+    pages = {slug: read_page(root / "docs/list" / f"{slug}.md", problems) for _, sections in groups for _, slug in sections}
+    if problems:
+        sys.exit("\n".join(problems))
+
+    stale = []
+    for rel, prefix, site in (("docs/index.md", "list/", True), ("README.md", "docs/list/", False)):
+        path = root / rel
+        tally, sections = render(groups, pages, prefix, site)
+        old = path.read_text()
+        new = replace_block(replace_block(old, "tally", tally, rel), "sections", sections, rel)
+        if new != old:
+            stale.append(rel)
+            if not check:
+                path.write_text(new)
+    if check and stale:
+        sys.exit(f"out of date: {', '.join(stale)}. Run s/list-summary and commit the result.")
+    print(f"updated: {', '.join(stale)}" if stale else "up to date: docs/index.md, README.md")
+
+
+if __name__ == "__main__":
+    main()

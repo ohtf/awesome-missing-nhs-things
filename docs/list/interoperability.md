@@ -1,3 +1,7 @@
+---
+summary: SMART on FHIR launch, virtual wards and research eligibility.
+---
+
 # Interoperability
 
 - `missing` UK SMART on FHIR launch profile: SMART app launch is switched on one EPR at a time, and GP integration needs a separate pairing with each principal clinical system. With a national launch profile, one app could launch from any compliant EPR.

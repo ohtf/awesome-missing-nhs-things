@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Marcus Baw and contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+name: Suggest a missing thing
+description: Something NHS or UK health and care work needs, but that doesn't exist or can't be reused.
+title: "Missing: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting something. You don't need to have everything worked out: a name and a sentence or two about who needs it is enough to start. [Contributing](https://missing.openhealthtechnology.org/contributing/) explains what belongs on the list.
+
+        **Never include real patient data.**
+  - type: input
+    id: name
+    attributes:
+      label: What is missing?
+      description: A short name, for example "An open API for on-call rotas".
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Who needs it, and why?
+      description: Who would use it, what they do today without it, and what goes wrong as a result.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: What exists today?
+      options:
+        - Nothing usable exists (missing)
+        - It exists, but a licence, paywall, registration requirement or closed platform stops it being reused (restricted)
+        - An open or national service covers part of the need (partial)
+        - An open project is working on it (building)
+        - It now exists openly (solved)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Links and sources
+      description: Anything that partly exists, anyone working on it, and sources for what you've said. Leave blank if you don't have any.
+  - type: input
+    id: section
+    attributes:
+      label: Which section of the list does it belong in?
+      description: Optional. The home page lists the sections.

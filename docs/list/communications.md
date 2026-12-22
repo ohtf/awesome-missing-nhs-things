@@ -1,3 +1,7 @@
+---
+summary: reaching all staff in a crisis, NHS email, instant messaging and replacing bleeps.
+---
+
 # Communications
 
 - `missing` Crisis communications that reach all clinical staff: during the COVID pandemic it became clear that contacting clinical staff by email depends on their link to a "home organisation". Sessional, locum and bank staff, who may not have one, could not be reached.

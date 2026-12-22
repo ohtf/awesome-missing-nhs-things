@@ -25,6 +25,7 @@ tmp/
 /playwright-report
 /blob-report
 /test-results
+/.impeccable
 
 # Retained local-only work (see house-style private-workspace.md)
 /.private
