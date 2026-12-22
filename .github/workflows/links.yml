@@ -1,9 +1,14 @@
-# External links rot on their own schedule, so link checking runs on pull
-# requests and weekly rather than gating every push.
+# External links rot on their own schedule, so link checking runs weekly and
+# on pull requests that change Markdown or the checker, rather than gating
+# every push or unrelated dependency bumps.
 name: Links
 
 on:
   pull_request:
+    paths:
+      - "**.md"
+      - "lychee.toml"
+      - ".github/workflows/links.yml"
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
