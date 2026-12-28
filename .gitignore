@@ -19,7 +19,9 @@ tmp/
 /site
 
 # Disposable agent and browser-automation artefacts
-/.claude
+!/.claude/
+/.claude/*
+!/.claude/settings.json
 /.playwright-mcp
 /.playwright
 /playwright-report

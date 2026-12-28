@@ -71,6 +71,10 @@ Run `s/check-links` when adding or changing links. CI runs all of these, plus zi
 - Channels: Marcus Baw on Bluesky ([@marcusbaw.com](https://bsky.app/profile/marcusbaw.com)), X ([@marcus_baw](https://x.com/marcus_baw)) and LinkedIn ([marcusbaw](https://www.linkedin.com/in/marcusbaw/)); OHTF on Bluesky ([@openhealthtech.bsky.social](https://bsky.app/profile/openhealthtech.bsky.social)) and X ([@ohtfdotorg](https://x.com/ohtfdotorg)).
 - Announcement conventions: link to the site page for the section or brief rather than the repository. Suggest posts per [house-style publicity.md](https://github.com/pacharanero/house-style/blob/main/publicity.md); never post without approval.
 
+## Scheduled runs
+
+A weekly scheduled agent follows [spec/nightly.md](spec/nightly.md): it merges routine Dependabot updates and reports on the health of `main`. That runbook grants only the permissions it lists; change them there, in a reviewed commit. [.claude/settings.json](.claude/settings.json) turns off Claude Code's commit and PR attribution, because cloud sessions never read the maintainer's own settings.
+
 ## Approval Required
 
-Ask before pushing, opening issues or PRs, transferring or renaming the repository, changing its default branch or settings, or contacting any organisation named in the list.
+Ask before pushing, opening issues or PRs, transferring or renaming the repository, changing its default branch or settings, or contacting any organisation named in the list. Scheduled runs may do only what [spec/nightly.md](spec/nightly.md) allows.
