@@ -31,3 +31,6 @@ tmp/
 
 # Retained local-only work (see house-style private-workspace.md)
 /.private
+
+# Local Claude settings, including in subprojects.
+**/.claude/settings*.json
